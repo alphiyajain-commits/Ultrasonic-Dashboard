@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050505;
+  --color-panel: #101510;
+  --color-neon: #00ff66;
+  --color-bright: #39ff14;
+  --color-amber-warn: #ffb800;
+  --color-crimson-alert: #ff3333;
+  --color-muted-text: #a0a0a0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: #00ff66;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00ff66;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle futuristic digital grid background */
+.iot-grid-bg {
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(0, 255, 102, 0.11), transparent 65%),
+    linear-gradient(rgba(0, 255, 102, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 42px 42px, 42px 42px;
+}
+
+/* Glassmorphism IoT dashboard card with crisp glowing neon green border */
+.iot-card {
+  background: linear-gradient(155deg, rgba(16, 21, 16, 0.9) 0%, rgba(9, 12, 9, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 102, 0.22);
+  box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.04) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.85);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.iot-card:hover {
+  border-color: rgba(0, 255, 102, 0.48);
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 102, 0.08) inset,
+    0 0 24px -10px rgba(0, 255, 102, 0.28),
+    0 14px 34px -16px rgba(0, 0, 0, 0.9);
+}
+
+/* Featured focal card with subtle animated neon green border glow */
+.iot-card-featured {
+  position: relative;
+  background: linear-gradient(155deg, rgba(16, 24, 16, 0.94) 0%, rgba(8, 12, 8, 0.97) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 255, 102, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 102, 0.08) inset,
+    0 0 36px -14px rgba(0, 255, 102, 0.32),
+    0 16px 40px -18px rgba(0, 0, 0, 0.95);
+}
+
+.iot-card-featured::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    115deg,
+    rgba(0, 255, 102, 0.14) 0%,
+    rgba(57, 255, 20, 0.72) 45%,
+    rgba(0, 255, 102, 0.12) 70%,
+    rgba(0, 255, 102, 0.38) 100%
+  );
+  background-size: 260% 260%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.75;
+  animation: neon-border-flow 6s ease-in-out infinite;
+}
+
+@keyframes neon-border-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.55;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.95;
+  }
+}
+
+/* Animated neon green title shimmer */
+.neon-title-shimmer {
+  background: linear-gradient(95deg, #00ff66 0%, #c8ffe0 45%, #39ff14 65%, #00ff66 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neon-title-flow 5.5s linear infinite;
+}
+
+@keyframes neon-title-flow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Subtle page transition */
+.page-enter {
+  animation: page-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Live pulsing indicator reserved strictly for actual live stream status */
+.live-pulse {
+  animation: live-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.6);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.95);
+    box-shadow: 0 0 0 6px rgba(0, 255, 102, 0);
+  }
+}
+
+/* Tabular scrollbar for dark tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 102, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 102, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iot-card-featured::before,
+  .neon-title-shimmer,
+  .page-enter,
+  .live-pulse {
+    animation: none !important;
+  }
+}

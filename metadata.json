@@ -1,0 +1,6 @@
+{
+  "name": "SMART CITY – Live IoT Monitoring System",
+  "description": "Real-time Smart City IoT parking and ultrasonic distance monitoring dashboard connected to ThingSpeak Channel 3626919.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
